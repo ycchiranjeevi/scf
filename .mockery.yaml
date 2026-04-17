@@ -1,0 +1,24 @@
+# .mockery.yaml — mockery v2 configuration for LedgerNexa SCF module
+# Run: mockery  (from project root)
+
+quiet: false
+disable-version-string: false
+with-expecter: true      # generates EXPECT() fluent API
+log-level: info
+
+# Output all mocks to /mocks/<package>/ to keep them separate from prod code
+dir: "mocks/{{.PackageName}}"
+outpkg: "mock_{{.PackageName}}"
+filename: "mock_{{.InterfaceName}}.go"
+
+packages:
+  github.com/ycchiranjeevi/scf/invoice:
+    interfaces:
+      Repository:
+      GSTValidator:
+
+  github.com/ycchiranjeevi/scf/financing:
+    interfaces:
+      FacilityRepository:
+      DrawdownRepository:
+      RiskEvaluator:
